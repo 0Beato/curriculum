@@ -2,17 +2,6 @@
 
 ![A praça, o mural de visitas, e a Hebe](docs/praca.png)
 
-## O que tem na cidade
-
-- **Prédios prontos**: formação e experiências concluídas. O tamanho do prédio acompanha a importância.
-- **Prédio atual**: onde trabalho hoje, com luzes acesas e chaminé fumegando.
-- **Nova função**: quando ganho uma responsabilidade nova no mesmo emprego, o prédio ganha uma placa em seta e um destaque no painel.
-- **Oficina de habilidades**: habilidades por categoria, cada uma com os certificados que a comprovam.
-- **Laboratório**: sempre em obra. Lá eu mesmo estou trabalhando de martelo e furadeira, e desço para conversar quando alguém chega.
-- **Computadorzinho** na praça: deixe um ♥ ou reporte um bug.
-- **Hebe**, minha cachorra, correndo pela cidade (ela é assim mesmo na vida real).
-- **Datas comemorativas**: a cidade se enfeita sozinha conforme o dia — Carnaval, Páscoa, festa junina, Halloween, meu aniversário (30/10), Natal e Réveillon. Pra ver um tema fora de época, abra com `?tema=natal` (ou `carnaval`, `pascoa`, `junina`, `halloween`, `aniversario`, `reveillon`).
-
 ![Trilha de experiência profissional](docs/exp.png)
 
 ![O Laboratório, sempre em construção](docs/lab.png)
