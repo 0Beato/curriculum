@@ -1,14 +1,10 @@
-# Currítrico — meu currículo isométrico
-
-Faz uns dois anos que eu tenho essa ideia na cabeça: e se o meu currículo, em vez de uma folha A4, fosse uma cidadezinha em pixel art que dá pra explorar? Cada prédio seria uma parte da minha trajetória, o que já terminei estaria pronto, e o que ainda estou aprendendo estaria em obra, comigo lá dentro de capacete e martelo.
-
-Agora ela saiu do papel. 🙂
+## Whoami
 
 🔗 **[Visite a cidade](https://curriculum.beat0.workers.dev/)** · 🇺🇸 [English below](#english)
 
-![A praça, com o mural de visitas, o computadorzinho e a Hebe](docs/praca.png)
+![A praça, o mural de visitas, e a Hebe](docs/praca.png)
 
-Você escolhe o idioma, cria o seu personagem e sai andando. Se chegar perto da obra, eu desço do andaime pra conversar.
+Você escolhe o idioma, se cria e sai explorando um pouco da minha caminhada profissional.
 
 ## O que tem na cidade
 
@@ -24,28 +20,14 @@ Você escolhe o idioma, cria o seu personagem e sai andando. Se chegar perto da 
 
 ![O Laboratório, sempre em construção](docs/lab.png)
 
-## Como eu fiz
+## Porque?
+Essa ideia nasceu há muito tempo. Durante boa parte da sua existência, pareceu impossível de realizar. Mas talvez seja justamente por isso que ela tenha se tornado tão importante para mim.
 
-Quis fazer tudo do zero, sem engine de jogo e sem banco de imagens:
+Mais do que uma pergunta, esse projeto representa um desafio: superar meus próprios limites e provar que nenhuma dificuldade deve ser motivo para desistir.
 
+Foi por ele que me dediquei a aprender JavaScript, transformando uma ideia que antes parecia distante em algo real.
 
-- **JavaScript puro, sem framework e sem build.** Tudo é desenhado num `<canvas>`.
-- **Nenhuma imagem de cenário**: prédios, personagens, árvores e a Hebe são pixel art gerada por código, com projeção isométrica 2:1 e preenchimento de polígonos próprio para manter os pixels nítidos.
-- **Duas camadas de desenho**: o mundo numa tela pequena, ampliada em escala inteira, e os textos por cima em alta resolução.
-- **Ordenação de profundidade** entre caixas isométricas, **caminhos com A\*** e colisão por tile.
-- **Obras com estágios**: cada faixa de progresso acrescenta detalhes (estrutura, andaime, telhado, vidros, pintura).
-- **Bilíngue**: português e inglês, com troca ao vivo.
-- **Contadores** de visitas e curtidas no Supabase, com acesso só de inserção e totais por função.
-
-## Rodando
-
-Sirva a pasta por HTTP (a política de segurança do site não funciona abrindo o arquivo direto):
-
-```
-python -m http.server 8000
-```
-
-E abra `http://localhost:8000`. Não há etapa de build nem dependências. Sem Supabase configurado, tudo funciona e os contadores aparecem como "em breve".
+Hoje, finalmente, chegou o momento de compartilhar tudo isso com o mundo. Este projeto é o resultado de muita dedicação, aprendizado e, acima de tudo, da vontade de provar que somos capazes de ir além do que imaginamos.
 
 ## Editando o conteúdo
 
@@ -101,11 +83,7 @@ docs/               imagens deste README
 
 ## Visitas e curtidas
 
-1. Crie um projeto no Supabase e rode `supabase/esquema.sql` no SQL Editor.
-2. Preencha `js/config.js` com a Project URL e a chave **publishable** (ou a antiga **anon public**). Nunca use a chave secreta.
-
-Se for usar este projeto como base para o seu, troque `js/config.js` pelos dados do seu próprio Supabase.
-3. Os visitantes aparecem em Table Editor → `visitas`. O site só consegue inserir registros e ler os totais.
+1. Se gostou do projeto por favor curta, e se achar que mereço me dê uma ⭐ *-*
 
 ## Segurança
 
@@ -116,7 +94,7 @@ Se for usar este projeto como base para o seu, troque `js/config.js` pelos dados
 
 ## Licença
 
-O código está sob a licença MIT (veja `LICENSE`): fique à vontade para estudar e usar como base para o seu. Se fizer o seu currículo-cidade, me conta, vou adorar ver!
+O código está sob a licença MIT (veja `LICENSE`): fique à vontade para estudar e usar como base para o seu. Se fizer o seu currículo, me conta, vou adorar ver!
 O conteúdo do currículo (`data/curriculo.js`) e os meus retratos (`img/`) são pessoais e não fazem parte da licença.
 
 ## English
@@ -125,4 +103,3 @@ For about two years I had this idea: what if my résumé were a little pixel-art
 
 🔗 **[Visit the town](https://curriculum.beat0.workers.dev/)**
 
-Se gostou, deixa uma ⭐ — e se achar um bug, me chama no [LinkedIn](https://www.linkedin.com/in/beat0).
