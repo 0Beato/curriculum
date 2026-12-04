@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Currículo</title>
+  <meta name="description" content="Currículo interativo / Interactive résumé">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preload" href="fontes/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <canvas id="jogo" tabindex="0" data-t-attr="aria-label:mapa_aria"></canvas>
+
+  <div id="hud" class="oculto">
+    <div class="hud-topo">
+      <div class="plaquinha"><span id="h-nome"></span></div>
+      <div class="hud-botoes">
+        <button id="b-zoom-menos" class="botao pequeno" type="button" data-t-attr="aria-label:zoom_menos;title:zoom_menos">−</button>
+        <button id="b-zoom-mais" class="botao pequeno" type="button" data-t-attr="aria-label:zoom_mais;title:zoom_mais">+</button>
+        <button id="b-amei" class="botao pequeno amei" type="button" data-t-attr="aria-label:amei_aria;title:amei_aria">♥ <span data-t="amei"></span></button>
+        <button id="b-bug" class="botao pequeno" type="button" data-t-attr="title:bug_botao">🐞 <span data-t="bug_botao"></span></button>
+        <button id="b-idioma" class="botao pequeno" type="button">EN</button>
+        <button id="b-lista" class="botao pequeno" type="button" data-t="lista"></button>
+        <button id="b-avatar" class="botao pequeno" type="button" data-t="trocar_avatar"></button>
+      </div>
+    </div>
+    <div id="dica" class="dica" aria-live="polite"></div>
+  </div>
+
+  <div id="criador" class="janela">
+    <form id="c-form" class="caixa criador" autocomplete="off">
+      <div class="idiomas" role="group" data-t-attr="aria-label:idioma">
+        <button type="button" class="idioma" data-idioma="pt" lang="pt-BR">Português</button>
+        <button type="button" class="idioma" data-idioma="en" lang="en">English</button>
+      </div>
+      <h1 data-t="boas_vindas"></h1>
+      <p class="intro" data-t-html="intro"></p>
+      <div class="criador-grade">
+        <div class="vitrine">
+          <canvas id="c-preview" width="44" height="50" aria-hidden="true"></canvas>
+          <div class="girar">
+            <button type="button" class="botao pequeno" data-girar="-1" data-t-attr="aria-label:girar_esq">◀</button>
+            <button type="button" class="botao pequeno" data-girar="1" data-t-attr="aria-label:girar_dir">▶</button>
+          </div>
+        </div>
+        <div class="opcoes">
+          <label class="campo"><span data-t="seu_nome"></span>
+            <input id="c-nome" maxlength="20" required data-t-attr="placeholder:nome_placeholder">
+          </label>
+          <label class="campo"><span data-t="origem"></span>
+            <select id="c-origem">
+              <option value="" data-t="origem_nao_dizer"></option>
+              <option value="recrutamento" data-t="origem_recrutamento"></option>
+              <option value="trabalho" data-t="origem_trabalho"></option>
+              <option value="faculdade" data-t="origem_faculdade"></option>
+              <option value="linkedin" data-t="origem_linkedin"></option>
+              <option value="amigo" data-t="origem_amigo"></option>
+              <option value="curioso" data-t="origem_curioso"></option>
+            </select>
+          </label>
+          <div class="op"><span data-t="pele"></span><div class="cores" data-campo="pele"></div></div>
+          <div class="op"><span data-t="cabelo"></span>
+            <div class="seletor">
+              <button type="button" class="botao pequeno" data-cabelo="-1" data-t-attr="aria-label:cabelo_ant">◀</button>
+              <b id="c-cabelo" aria-live="polite"></b>
+              <button type="button" class="botao pequeno" data-cabelo="1" data-t-attr="aria-label:cabelo_prox">▶</button>
+            </div>
+          </div>
+          <div class="op"><span data-t="cor_cabelo"></span><div class="cores" data-campo="cabeloCor"></div></div>
+          <div class="op"><span data-t="camisa"></span><div class="cores" data-campo="camisa"></div></div>
+          <div class="op"><span data-t="calca"></span><div class="cores" data-campo="calca"></div></div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="c-oculos"> <span data-t="oculos"></span></label>
+            <label class="check"><input type="checkbox" id="c-tatuagem"> <span data-t="tatuagem"></span></label>
+            <label class="check"><input type="checkbox" id="c-barba"> <span data-t="barba"></span></label>
+          </div>
+        </div>
+      </div>
+      <p class="aviso" data-t="aviso"></p>
+      <button class="botao grande" type="submit" data-t="entrar"></button>
+    </form>
+  </div>
+
+  <div id="conversa" class="conversa oculto" role="dialog" aria-labelledby="conversa-nome">
+    <div id="conversa-texto" class="conversa-texto">
+      <p id="conversa-fala" class="fala" aria-live="polite"></p>
+      <button id="cv-seguir" class="seguir oculto" type="button" data-t-attr="aria-label:continuar">▼</button>
+      <div id="conversa-botoes" class="conversa-botoes invisivel">
+        <button id="cv-ver" class="botao pequeno" type="button" data-t="ver_progresso"></button>
+        <button id="cv-fechar" class="botao pequeno" type="button" data-t="ate_logo"></button>
+      </div>
+    </div>
+    <div class="conversa-retrato">
+      <div class="moldura">
+        <canvas id="retrato" width="40" height="40" aria-hidden="true"></canvas>
+        <div id="retrato-img" class="retrato-img oculto" aria-hidden="true"></div>
+      </div>
+      <div id="conversa-nome" class="etiqueta"></div>
+    </div>
+  </div>
+
+  <div id="painel" class="janela oculto" role="dialog" aria-modal="true" aria-labelledby="painel-titulo">
+    <div class="caixa painel">
+      <button class="fechar botao pequeno" type="button" data-t-attr="aria-label:fechar">✕</button>
+      <div id="painel-conteudo"></div>
+    </div>
+  </div>
+
+  <script src="data/curriculo.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/personagem.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/visitas.js"></script>
+  <script src="js/predios.js"></script>
+  <script src="js/mundo.js"></script>
+  <script src="js/hebe.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# arquivos pessoais que não devem ir para o repositório
+*.pdf
+.env
