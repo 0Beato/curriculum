@@ -110,6 +110,7 @@ function criarMundo(DATA) {
   add(7, 20, 'correio', { clicavel: 'contato', chave: 'contato' });
   add(3, 20, 'banco');
   add(6, 16, 'computador', { clicavel: 'computador', chave: 'computador' });
+  if (Tema.natal) add(3, 18, 'arvore_natal');
 
   // placas no começo de cada trilha
   for (const tr of Mundo.trilhas) add(ESPINHA + 2, tr.rua + 2, 'placa', { clicavel: 'trilha', nome: tr.nome, trilha: tr });
@@ -151,7 +152,17 @@ function renderizarChao(rng) {
     for (let x = 0; x < MAP_W; x++) {
       const [sx, sy] = iso(x, y);
       const t = T[y][x];
-      if (t === 'g') {
+      if (t === 'g' && Tema.natal) {
+        losango(c, sx, sy, tom('#e9eff4', (rng() - 0.5) * 0.04));
+        for (let k = 0; k < 3; k++) {
+          const [px, py] = pontoNoBloco(sx, sy, 0.15 + rng() * 0.7, 0.15 + rng() * 0.7);
+          ret(c, px, py, 2, 1, '#cfdbe6');
+        }
+        if (rng() < 0.25) {
+          const [px, py] = pontoNoBloco(sx, sy, 0.2 + rng() * 0.6, 0.2 + rng() * 0.6);
+          ret(c, px, py, 1, 1, '#5f8f4a'); ret(c, px + 2, py, 1, 1, '#5f8f4a'); ret(c, px + 1, py - 1, 1, 1, '#76a85a');
+        }
+      } else if (t === 'g') {
         losango(c, sx, sy, tom('#69b03c', (rng() - 0.5) * 0.06));
         for (let k = 0; k < 3; k++) {
           const [px, py] = pontoNoBloco(sx, sy, 0.15 + rng() * 0.7, 0.15 + rng() * 0.7);
@@ -175,8 +186,12 @@ function renderizarChao(rng) {
             const u = u0 === 0.5 ? 0.15 + rng() * 0.7 : u0 === 0 ? 0.05 : 0.95;
             const v = v0 === 0.5 ? 0.15 + rng() * 0.7 : v0 === 0 ? 0.05 : 0.95;
             const [px, py] = pontoNoBloco(sx, sy, u, v);
-            ret(c, px, py, 2, 1, '#69b03c');
+            ret(c, px, py, 2, 1, Tema.natal ? '#e9eff4' : '#69b03c');
           }
+        }
+        if (Tema.natal) for (let k = 0; k < 3; k++) {
+          const [px, py] = pontoNoBloco(sx, sy, 0.1 + rng() * 0.8, 0.1 + rng() * 0.8);
+          ret(c, px, py, 1, 1, '#f4f8fb');
         }
       } else if (t === 's') {
         const alt = (x + y) % 2 === 0;
@@ -184,9 +199,10 @@ function renderizarChao(rng) {
         linha(c, sx - HW + 1, sy + HH, sx, sy + 1, '#a39882');
         linha(c, sx, sy + 1, sx + HW - 1, sy + HH, '#d9d0bd');
         if (rng() < 0.3) { const [px, py] = pontoNoBloco(sx, sy, 0.3 + rng() * 0.4, 0.3 + rng() * 0.4); ret(c, px, py, 2, 1, '#a99e88'); }
+        if (Tema.natal && rng() < 0.6) { const [px, py] = pontoNoBloco(sx, sy, 0.1 + rng() * 0.8, 0.1 + rng() * 0.8); ret(c, px, py, 2, 1, '#f4f8fb'); }
       } else if (t === 'l') {
-        losango(c, sx, sy, tom('#86bf4f', (rng() - 0.5) * 0.04));
-        if (rng() < 0.5) { const [px, py] = pontoNoBloco(sx, sy, 0.2 + rng() * 0.6, 0.2 + rng() * 0.6); ret(c, px, py, 2, 1, '#74ab42'); }
+        losango(c, sx, sy, Tema.natal ? tom('#f2f6f9', (rng() - 0.5) * 0.03) : tom('#86bf4f', (rng() - 0.5) * 0.04));
+        if (rng() < 0.5) { const [px, py] = pontoNoBloco(sx, sy, 0.2 + rng() * 0.6, 0.2 + rng() * 0.6); ret(c, px, py, 2, 1, Tema.natal ? '#d5e0ea' : '#74ab42'); }
       } else if (t === 'd') {
         losango(c, sx, sy, tom('#a8794a', (rng() - 0.5) * 0.06));
         for (let k = 0; k < 4; k++) {
@@ -214,14 +230,14 @@ function renderizarChao(rng) {
     const a = iso(x, MAP_H), b = iso(x + 1, MAP_H);
     poly(c, [a, b, [b[0], b[1] + fundo], [a[0], a[1] + fundo]], '#8f6139');
     poly(c, [[a[0], a[1] + 9], [b[0], b[1] + 9], [b[0], b[1] + 11], [a[0], a[1] + 11]], '#7a5232');
-    poly(c, [a, b, [b[0], b[1] + 2], [a[0], a[1] + 2]], '#4e8f2c');
+    poly(c, [a, b, [b[0], b[1] + 2], [a[0], a[1] + 2]], Tema.natal ? '#e9eff4' : '#4e8f2c');
     if (rng() < 0.5) ret(c, a[0] + 6, a[1] + 14 + rng() * 2, 3, 2, '#6b4529');
   }
   for (let y = 0; y < MAP_H; y++) {
     const a = iso(MAP_W, y + 1), b = iso(MAP_W, y);
     poly(c, [a, b, [b[0], b[1] + fundo], [a[0], a[1] + fundo]], '#6f4a2c');
     poly(c, [[a[0], a[1] + 9], [b[0], b[1] + 9], [b[0], b[1] + 11], [a[0], a[1] + 11]], '#5e3e25');
-    poly(c, [a, b, [b[0], b[1] + 2], [a[0], a[1] + 2]], '#3f7a24');
+    poly(c, [a, b, [b[0], b[1] + 2], [a[0], a[1] + 2]], Tema.natal ? '#d5e0ea' : '#3f7a24');
     if (rng() < 0.5) ret(c, a[0] + 6, a[1] + 12 + rng() * 2, 3, 2, '#553620');
   }
   return cv;
@@ -240,7 +256,9 @@ function desenharObjeto(ctx, o, t, R) {
         const base = sy - 6 - k * 8, lar = 11 - k * 3;
         poly(ctx, [[sx, base - 14], [sx + lar, base], [sx - lar, base]], cores[k]);
         poly(ctx, [[sx, base - 14], [sx - lar, base], [sx - lar + 4, base]], tom(cores[k], 0.15));
+        if (Tema.natal) { ret(ctx, sx - lar + 1, base - 1, 3, 1, '#f4f8fb'); ret(ctx, sx + lar - 3, base - 1, 3, 1, '#e3ebf2'); }
       }
+      if (Tema.natal) poly(ctx, [[sx, sy - 36], [sx + 3, sy - 31], [sx - 3, sy - 31]], '#f4f8fb');
     } else {
       ret(ctx, sx - 2, sy - 12, 4, 12, '#7a4b2a');
       ret(ctx, sx + 1, sy - 12, 1, 12, '#5e3a20');
@@ -249,6 +267,11 @@ function desenharObjeto(ctx, o, t, R) {
       circulo(ctx, sx - 1 + sw, sy - 24, 9, '#3f8a32');
       circulo(ctx, sx - 3 + sw, sy - 27, 5, '#5aa83e');
       ret(ctx, sx - 5 + sw, sy - 29, 2, 1, '#7cc456');
+      if (Tema.natal) {
+        elipse(ctx, sx - 2 + sw, sy - 31, 6, 2, '#f4f8fb');
+        ret(ctx, sx - 9 + sw, sy - 26, 4, 1, '#e3ebf2');
+        ret(ctx, sx + 5 + sw, sy - 27, 3, 1, '#e3ebf2');
+      }
       if (o.semente > 0.6) {
         ret(ctx, sx + 4 + sw, sy - 20, 2, 2, '#d8433a');
         ret(ctx, sx - 6 + sw, sy - 17, 2, 2, '#d8433a');
@@ -260,6 +283,7 @@ function desenharObjeto(ctx, o, t, R) {
     circulo(ctx, sx + 3, sy - 4, 4, '#357529');
     circulo(ctx, sx, sy - 7, 4, '#4c9a3c');
     ret(ctx, sx - 1, sy - 9, 2, 1, '#6fbf4f');
+    if (Tema.natal) { elipse(ctx, sx, sy - 10, 3, 1, '#f4f8fb'); ret(ctx, sx - 6, sy - 7, 3, 1, '#e3ebf2'); ret(ctx, sx + 4, sy - 7, 3, 1, '#e3ebf2'); }
     if (o.semente > 0.5) { ret(ctx, sx - 3, sy - 6, 1, 1, '#f2f2f2'); ret(ctx, sx + 3, sy - 5, 1, 1, '#f2f2f2'); }
   } else if (o.tipo === 'poste') {
     ret(ctx, sx - 2, sy - 2, 5, 2, '#3b3b44');
@@ -267,6 +291,15 @@ function desenharObjeto(ctx, o, t, R) {
     ret(ctx, sx - 2, sy - 33, 5, 5, '#3b3b44');
     ret(ctx, sx - 1, sy - 32, 3, 3, '#ffe39a');
     ret(ctx, sx - 3, sy - 34, 7, 1, '#2a2a30');
+    if (Tema.natal) {
+      ret(ctx, sx - 3, sy - 35, 7, 1, '#f4f8fb');
+      ret(ctx, sx - 2, sy - 25, 2, 2, '#d8433a'); ret(ctx, sx + 1, sy - 25, 2, 2, '#d8433a');
+      ret(ctx, sx, sy - 24, 1, 1, '#a52a24'); ret(ctx, sx - 1, sy - 23, 1, 3, '#d8433a'); ret(ctx, sx + 1, sy - 23, 1, 3, '#d8433a');
+      for (let i = 0; i < 6; i++) ret(ctx, sx - 1 + (i % 2) * 2, sy - 20 + i * 3, 1, 1, i % 2 ? '#2f8547' : '#26703a');
+    }
+  } else if (o.tipo === 'arvore_natal') {
+    desenharArvoreNatal(ctx, sx, sy, t);
+    R.push({ x: sx, y: sy - 68, texto: tl('feliz_natal'), sub: tl('feliz_natal_sub'), tipo: 'objeto', objeto: o });
   } else if (o.tipo === 'banco') {
     caixa(ctx, o.tx + 0.15, o.ty + 0.35, 0.7, 0.3, 0, 5, '#b98a50', '#8a5a2b', '#74481f');
     caixa(ctx, o.tx + 0.15, o.ty + 0.25, 0.7, 0.1, 5, 6, '#c79a5b', '#8a5a2b', '#74481f');

@@ -95,7 +95,7 @@ function pintarPersonagem(c, ox, oy, L, s) {
     if (v === 'frente') { P(-2, -16 + yb, 4, 1, bb); P(-1, -15 + yb, 2, 1, bb); }
     else if (v === 'lado') { P(2, -16 + yb, 3, 1, bb); P(2, -15 + yb, 2, 1, bb); }
   }
-  if (!s.capacete) cabelo(P, L.cabelo, v, yb, cab, cabC, pele);
+  if (!s.capacete && !s.gorro) cabelo(P, L.cabelo, v, yb, cab, cabC, pele);
   else cabeloSobCapacete(P, L.cabelo, v, yb, cab);
 
   if (L.oculos && v !== 'costas') {
@@ -104,7 +104,17 @@ function pintarPersonagem(c, ox, oy, L, s) {
     else { P(1, -18 + yb, 3, 2, ar); P(1, -18 + yb, 1, 1, br); }
   }
 
-  if (s.capacete) {
+  if (s.gorro) {
+    // gorro de Papai Noel
+    const vm = '#d8433a', vmE = '#a52a24', br = '#f4f8fb';
+    if (v === 'lado') {
+      P(-4, -24 + yb, 8, 3, vm); P(-3, -25 + yb, 5, 1, vm); P(-5, -26 + yb, 4, 1, vmE);
+      P(-7, -27 + yb, 2, 2, br); P(-5, -21 + yb, 10, 2, br);
+    } else {
+      P(-5, -24 + yb, 10, 3, vm); P(-4, -25 + yb, 7, 1, vm); P(1, -26 + yb, 4, 1, vmE); P(5, -25 + yb, 1, 2, vmE);
+      P(5, -24 + yb, 2, 2, br); P(-6, -21 + yb, 12, 2, br);
+    }
+  } else if (s.capacete) {
     const am = '#f2c230', amE = '#c9971c';
     if (v === 'lado') { P(-4, -23 + yb, 8, 3, am); P(-3, -24 + yb, 6, 1, am); P(-4, -20 + yb, 10, 1, amE); P(-2, -23 + yb, 2, 1, '#fff0a0'); }
     else { P(-5, -23 + yb, 10, 3, am); P(-4, -24 + yb, 8, 1, am); P(-6, -20 + yb, 12, 1, amE); P(-3, -23 + yb, 2, 1, '#fff0a0'); }

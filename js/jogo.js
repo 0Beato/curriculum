@@ -397,7 +397,8 @@
     const vars = { nome: nomeVisitante, obra: tx(b.dados.nome), p: b.prog };
     const proprias = voltou ? b.dados.falaRetorno : b.dados.fala;
     const base = proprias ? [].concat(tx(proprias)) : tl(voltou ? 'fala_retorno' : 'fala_primeira');
-    return base.map(s => preencher(s, vars));
+    const falas = Tema.natal ? base.concat(tl('fala_natal')) : base;
+    return falas.map(s => preencher(s, vars));
   }
 
   function mostrarFala(i) {
@@ -692,6 +693,7 @@
 
   // ---------- desenho ----------
   const NUVENS = [[0, 40, 70, 24], [520, 260, 90, 30], [980, 120, 60, 20], [1400, 380, 80, 26]];
+  const semMovimento = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BORBOLETAS = [[9, 13, '#f2f2f2'], [27, 9, '#f5d33f'], [12, 26, '#f2f2f2'], [29, 29, '#f5a3c0']];
 
   function desenhar(t) {
@@ -776,7 +778,7 @@
     }
     lc.globalAlpha = 1;
 
-    for (const [bx, by, cor] of BORBOLETAS) {
+    if (!Tema.natal) for (const [bx, by, cor] of BORBOLETAS) {
       const [sx, sy] = iso(bx + Math.sin(t * 0.3 + bx) * 1.5, by + Math.cos(t * 0.23 + by) * 1.5);
       const x = sx, y = sy - 10 + Math.sin(t * 3 + bx) * 3;
       if (Math.floor(t * 9 + bx) % 2) { ret(lc, x - 2, y, 2, 2, cor); ret(lc, x + 1, y, 2, 2, cor); }
@@ -784,13 +786,18 @@
       ret(lc, x, y, 1, 2, '#3b2a20');
     }
 
-    lc.globalAlpha = 0.07;
+    lc.globalAlpha = Tema.natal ? 0.025 : 0.07;
     for (const [ox, oy, rx, ry] of NUVENS) {
       const x = ((ox + t * 6) % 1800) - 800, y = oy;
       elipse(lc, x, y, rx, ry, '#0b1f10');
       elipse(lc, x + rx * 0.6, y - 6, rx * 0.6, ry * 0.7, '#0b1f10');
     }
     lc.globalAlpha = 1;
+
+    if (Tema.natal && !semMovimento) {
+      lc.setTransform(1, 0, 0, 1, 0, 0);
+      desenharNeve(lc, VW, VH, t);
+    }
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.imageSmoothingEnabled = false;

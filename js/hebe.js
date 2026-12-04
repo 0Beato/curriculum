@@ -117,6 +117,7 @@ function pintarHebe(c, ox, oy, e, t) {
     P(3, -13 + bob, 2, 4, K);
     P(5, -13 + bob, 1, 1, K);
     if (pose === 'corre' || e.latido > 0) P(9, -8 + bob, 1, 1, lingua);
+    if (Tema.natal) { P(2, -10 + bob, 2, 3, '#d8433a'); P(1, -8 + bob, 1, 2, '#a52a24'); }
   } else if (pose === 'sentada') {
     P(-4, -7, 5, 6, B); P(-4, -2, 6, 1, Bs);
     P(1, -6, 1, 5, B); P(2, -6, 1, 5, Bs);
@@ -129,6 +130,7 @@ function pintarHebe(c, ox, oy, e, t) {
     P(4, -15, 1, 1, K);
     P(1, -16, 2, 4, K);
     if (e.latido > 0 ? abana : Math.floor(t * 3) % 2) P(7, -11, 1, 1, lingua);
+    if (Tema.natal) { P(1, -12, 3, 2, '#d8433a'); P(0, -10, 1, 3, '#a52a24'); }
   } else {
     P(-6, -5, 11, 4, B); P(-6, -2, 11, 1, Bs);
     P(5, -2, 3, 1, B); P(5, -1, 3, 1, Bs);
@@ -139,6 +141,7 @@ function pintarHebe(c, ox, oy, e, t) {
     P(10, -7, 1, 1, K);
     P(6, -7, 2, 1, K);
     P(4, -9, 2, 4, K);
+    if (Tema.natal) { P(3, -6, 2, 2, '#d8433a'); P(2, -4, 1, 2, '#a52a24'); }
   }
 }
 

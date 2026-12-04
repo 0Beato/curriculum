@@ -205,13 +205,29 @@ function telhado(ctx, b, z, cor, modo) {
       }
     }
   }
+  if (Tema.natal && modo === 'telha') {
+    // neve na metade de cima de cada água do telhado, com a borda irregular
+    const neve = { tras: '#d5e0ea', esq: '#f4f8fb', frente: '#e9eff4', dir: '#cfdbe6' };
+    for (const k of ['tras', 'esq', 'frente', 'dir']) {
+      const f = faces[k];
+      const a = lerpP(f.base[0], f.topo[0], 0.5), c = lerpP(f.base[1], f.topo[1], 0.5);
+      poly(ctx, [a, c, f.topo[1], f.topo[0]], neve[k]);
+      if (k === 'frente' || k === 'dir') {
+        for (let i = 1; i < 8; i++) {
+          const m = lerpP(a, c, i / 8);
+          ret(ctx, Math.round(m[0]), Math.round(m[1]), 2, 1 + (i % 3 === 0 ? 2 : i % 2), neve[k]);
+        }
+      }
+    }
+  }
   const beiral = tom(base, -0.45);
   linha(ctx, Wp[0], Wp[1] + 1, Sp[0], Sp[1] + 1, beiral);
   linha(ctx, Sp[0], Sp[1] + 1, Ep[0], Ep[1] + 1, beiral);
-  linha(ctx, R1[0], R1[1], R2[0], R2[1], tom(base, 0.3));
+  const natal = Tema.natal && modo === 'telha';
+  linha(ctx, R1[0], R1[1], R2[0], R2[1], natal ? '#ffffff' : tom(base, 0.3));
   linha(ctx, Wp[0], Wp[1], R1[0], R1[1], tom(base, 0.15));
   linha(ctx, Sp[0], Sp[1], R2[0], R2[1], tom(base, 0.2));
-  return { R1, R2 };
+  return { R1, R2, Wp, Sp, Ep };
 }
 
 function desenharJanela(ctx, a, b, t, comp, z0, z1, wh, estado, acesa, comFloreira) {
@@ -351,6 +367,11 @@ function desenharPredio(ctx, b, t, R, particulas, dono) {
   if (pronto || p >= 65) {
     const modo = pronto || p >= 88 ? 'telha' : p >= 78 ? 'manta' : 'caibros';
     cume = telhado(ctx, b, LAJE + H, est.telhado, modo);
+    if (Tema.natal && pronto) {
+      // pisca-pisca pendurado no beiral
+      piscaPisca(ctx, [cume.Wp[0], cume.Wp[1] + 2], [cume.Sp[0], cume.Sp[1] + 2], t, 5, 0, 2);
+      piscaPisca(ctx, [cume.Sp[0], cume.Sp[1] + 2], [cume.Ep[0], cume.Ep[1] + 2], t, 5, 1, 2);
+    }
   }
 
   if (pronto && est.mural && wh > 0) desenharMural(ctx, W, S, w, compF, LAJE);
@@ -457,7 +478,7 @@ function desenharObra(ctx, b, t, R, particulas, dono, wh) {
   // o dono trabalhando (ou conversando)
   const r = b.trab;
   const g = iso(r.x, r.y);
-  desenharPersonagem(ctx, g[0], g[1], dono.visual, { vista: r.vista, flip: r.flip, passo: r.passo || 0, acao: r.acao, fase: r.fase, z: r.z, capacete: true, colete: true, semSombra: r.z > 0 });
+  desenharPersonagem(ctx, g[0], g[1], dono.visual, { vista: r.vista, flip: r.flip, passo: r.passo || 0, acao: r.acao, fase: r.fase, z: r.z, capacete: !Tema.natal, gorro: Tema.natal, colete: true, semSombra: r.z > 0 });
   if (r.modo === 'falando') {
     const bx0 = Math.round(g[0]) + 6, by0 = Math.round(g[1] - r.z) - 38;
     ret(ctx, bx0, by0, 15, 9, '#2b1a10');
