@@ -110,7 +110,7 @@ function criarMundo(DATA) {
   add(7, 20, 'correio', { clicavel: 'contato', chave: 'contato' });
   add(3, 20, 'banco');
   add(6, 16, 'computador', { clicavel: 'computador', chave: 'computador' });
-  if (Tema.natal) add(3, 18, 'arvore_natal');
+  if (Tema.nome) add(3, 18, 'enfeite'); // árvore de Natal, fogueira, bolo… conforme a data
 
   // placas no começo de cada trilha
   for (const tr of Mundo.trilhas) add(ESPINHA + 2, tr.rua + 2, 'placa', { clicavel: 'trilha', nome: tr.nome, trilha: tr });
@@ -127,7 +127,8 @@ function criarMundo(DATA) {
       } else if (r < 0.06 && livre(x, y, 1) && longeDoInicio(x, y)) {
         add(x, y, 'arvore', { pinheiro: rng() < 0.3 });
       } else if (r < 0.09 && livre(x, y, 1) && longeDoInicio(x, y)) {
-        add(x, y, 'arbusto');
+        // no Halloween e na Páscoa, parte dos arbustos vira abóboras e ovinhos
+        add(x, y, (Tema.nome === 'halloween' || Tema.nome === 'pascoa') && rng() < 0.5 ? 'miudeza' : 'arbusto');
       }
     }
   }
@@ -291,15 +292,13 @@ function desenharObjeto(ctx, o, t, R) {
     ret(ctx, sx - 2, sy - 33, 5, 5, '#3b3b44');
     ret(ctx, sx - 1, sy - 32, 3, 3, '#ffe39a');
     ret(ctx, sx - 3, sy - 34, 7, 1, '#2a2a30');
-    if (Tema.natal) {
-      ret(ctx, sx - 3, sy - 35, 7, 1, '#f4f8fb');
-      ret(ctx, sx - 2, sy - 25, 2, 2, '#d8433a'); ret(ctx, sx + 1, sy - 25, 2, 2, '#d8433a');
-      ret(ctx, sx, sy - 24, 1, 1, '#a52a24'); ret(ctx, sx - 1, sy - 23, 1, 3, '#d8433a'); ret(ctx, sx + 1, sy - 23, 1, 3, '#d8433a');
-      for (let i = 0; i < 6; i++) ret(ctx, sx - 1 + (i % 2) * 2, sy - 20 + i * 3, 1, 1, i % 2 ? '#2f8547' : '#26703a');
-    }
-  } else if (o.tipo === 'arvore_natal') {
-    desenharArvoreNatal(ctx, sx, sy, t);
-    R.push({ x: sx, y: sy - 68, texto: tl('feliz_natal'), sub: tl('feliz_natal_sub'), tipo: 'objeto', objeto: o });
+    enfeitePoste(ctx, sx, sy, t);
+  } else if (o.tipo === 'enfeite') {
+    const alto = desenharEnfeite(ctx, sx, sy, t);
+    const chave = 'enfeite_' + (Tema.reveillon ? 'reveillon' : Tema.nome);
+    R.push({ x: sx, y: sy - alto, texto: tl(chave, { dono: CURRICULO.dono.nome }), sub: tl(chave + '_sub'), tipo: 'objeto', objeto: o });
+  } else if (o.tipo === 'miudeza') {
+    desenharMiudeza(ctx, sx, sy, t, o.semente);
   } else if (o.tipo === 'banco') {
     caixa(ctx, o.tx + 0.15, o.ty + 0.35, 0.7, 0.3, 0, 5, '#b98a50', '#8a5a2b', '#74481f');
     caixa(ctx, o.tx + 0.15, o.ty + 0.25, 0.7, 0.1, 5, 6, '#c79a5b', '#8a5a2b', '#74481f');

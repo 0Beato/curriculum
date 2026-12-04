@@ -397,7 +397,7 @@
     const vars = { nome: nomeVisitante, obra: tx(b.dados.nome), p: b.prog };
     const proprias = voltou ? b.dados.falaRetorno : b.dados.fala;
     const base = proprias ? [].concat(tx(proprias)) : tl(voltou ? 'fala_retorno' : 'fala_primeira');
-    const falas = Tema.natal ? base.concat(tl('fala_natal')) : base;
+    const falas = Tema.fala ? base.concat(tl(Tema.fala)) : base;
     return falas.map(s => preencher(s, vars));
   }
 
@@ -778,7 +778,7 @@
     }
     lc.globalAlpha = 1;
 
-    if (!Tema.natal) for (const [bx, by, cor] of BORBOLETAS) {
+    if (!Tema.semBorboletas) for (const [bx, by, cor] of BORBOLETAS) {
       const [sx, sy] = iso(bx + Math.sin(t * 0.3 + bx) * 1.5, by + Math.cos(t * 0.23 + by) * 1.5);
       const x = sx, y = sy - 10 + Math.sin(t * 3 + bx) * 3;
       if (Math.floor(t * 9 + bx) % 2) { ret(lc, x - 2, y, 2, 2, cor); ret(lc, x + 1, y, 2, 2, cor); }
@@ -794,9 +794,9 @@
     }
     lc.globalAlpha = 1;
 
-    if (Tema.natal && !semMovimento) {
+    if (Tema.nome) {
       lc.setTransform(1, 0, 0, 1, 0, 0);
-      desenharNeve(lc, VW, VH, t);
+      desenharCeu(lc, VW, VH, t, semMovimento);
     }
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);

@@ -367,10 +367,10 @@ function desenharPredio(ctx, b, t, R, particulas, dono) {
   if (pronto || p >= 65) {
     const modo = pronto || p >= 88 ? 'telha' : p >= 78 ? 'manta' : 'caibros';
     cume = telhado(ctx, b, LAJE + H, est.telhado, modo);
-    if (Tema.natal && pronto) {
-      // pisca-pisca pendurado no beiral
-      piscaPisca(ctx, [cume.Wp[0], cume.Wp[1] + 2], [cume.Sp[0], cume.Sp[1] + 2], t, 5, 0, 2);
-      piscaPisca(ctx, [cume.Sp[0], cume.Sp[1] + 2], [cume.Ep[0], cume.Ep[1] + 2], t, 5, 1, 2);
+    if (Tema.nome && pronto && cume.Wp) {
+      // pisca-pisca ou bandeirinhas no beiral, conforme a data
+      enfeiteBeiral(ctx, cume.Wp, cume.Sp, t, 0);
+      enfeiteBeiral(ctx, cume.Sp, cume.Ep, t, 1);
     }
   }
 
@@ -478,7 +478,7 @@ function desenharObra(ctx, b, t, R, particulas, dono, wh) {
   // o dono trabalhando (ou conversando)
   const r = b.trab;
   const g = iso(r.x, r.y);
-  desenharPersonagem(ctx, g[0], g[1], dono.visual, { vista: r.vista, flip: r.flip, passo: r.passo || 0, acao: r.acao, fase: r.fase, z: r.z, capacete: !Tema.natal, gorro: Tema.natal, colete: true, semSombra: r.z > 0 });
+  desenharPersonagem(ctx, g[0], g[1], dono.visual, { vista: r.vista, flip: r.flip, passo: r.passo || 0, acao: r.acao, fase: r.fase, z: r.z, capacete: !Tema.chapeu, chapeu: Tema.chapeu, colete: true, semSombra: r.z > 0 });
   if (r.modo === 'falando') {
     const bx0 = Math.round(g[0]) + 6, by0 = Math.round(g[1] - r.z) - 38;
     ret(ctx, bx0, by0, 15, 9, '#2b1a10');

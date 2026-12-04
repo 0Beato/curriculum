@@ -95,7 +95,9 @@ function pintarPersonagem(c, ox, oy, L, s) {
     if (v === 'frente') { P(-2, -16 + yb, 4, 1, bb); P(-1, -15 + yb, 2, 1, bb); }
     else if (v === 'lado') { P(2, -16 + yb, 3, 1, bb); P(2, -15 + yb, 2, 1, bb); }
   }
-  if (!s.capacete && !s.gorro) cabelo(P, L.cabelo, v, yb, cab, cabC, pele);
+  // chapéus que cobrem a cabeça escondem o topo do cabelo; orelhas e chapéu de festa ficam por cima
+  const cobre = s.capacete || ['gorro', 'palha', 'bruxa'].includes(s.chapeu);
+  if (!cobre) cabelo(P, L.cabelo, v, yb, cab, cabC, pele);
   else cabeloSobCapacete(P, L.cabelo, v, yb, cab);
 
   if (L.oculos && v !== 'costas') {
@@ -104,7 +106,26 @@ function pintarPersonagem(c, ox, oy, L, s) {
     else { P(1, -18 + yb, 3, 2, ar); P(1, -18 + yb, 1, 1, br); }
   }
 
-  if (s.gorro) {
+  const lado = v === 'lado';
+  if (s.chapeu === 'palha') {
+    const pa = '#e2c07a', paE = '#b8913f';
+    if (lado) { P(-6, -21 + yb, 13, 1, paE); P(-3, -25 + yb, 7, 4, pa); P(-3, -22 + yb, 7, 1, '#c8433a'); P(-2, -25 + yb, 2, 1, '#f2dca0'); }
+    else { P(-7, -21 + yb, 14, 1, paE); P(-4, -25 + yb, 8, 4, pa); P(-4, -22 + yb, 8, 1, '#c8433a'); P(-3, -25 + yb, 2, 1, '#f2dca0'); }
+  } else if (s.chapeu === 'bruxa') {
+    const bx = '#3b2a5c', bxE = '#2a1f3d';
+    P(-7, -21 + yb, 14, 1, bxE);
+    P(-4, -24 + yb, 8, 3, bx); P(-3, -27 + yb, 6, 3, bx); P(-2, -30 + yb, 4, 3, bx);
+    P(lado ? -3 : 0, -32 + yb, 3, 2, bx); P(lado ? -4 : 2, -33 + yb, 2, 1, bxE);
+    P(-4, -22 + yb, 8, 1, '#ff8a1f');
+  } else if (s.chapeu === 'orelhas') {
+    const br = '#f4f8fb', rosa = '#f5a3c0';
+    P(-5, -22 + yb, 10, 1, rosa);
+    if (lado) { P(-3, -29 + yb, 2, 7, '#d9dde3'); P(0, -30 + yb, 2, 8, br); P(1, -29 + yb, 1, 6, rosa); }
+    else { P(-4, -30 + yb, 2, 8, br); P(-3, -29 + yb, 1, 6, rosa); P(2, -30 + yb, 2, 8, br); P(2, -29 + yb, 1, 6, rosa); }
+  } else if (s.chapeu === 'festa') {
+    P(-3, -24 + yb, 6, 2, '#ff4d4d'); P(-2, -26 + yb, 4, 2, '#ffd23f'); P(-1, -28 + yb, 2, 2, '#4dd2ff');
+    P(-1, -30 + yb, 2, 2, '#ff7ad9'); P(-4, -22 + yb, 1, 3, '#f4f8fb');
+  } else if (s.chapeu === 'gorro') {
     // gorro de Papai Noel
     const vm = '#d8433a', vmE = '#a52a24', br = '#f4f8fb';
     if (v === 'lado') {

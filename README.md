@@ -15,7 +15,7 @@ Você escolhe o idioma, se cria e sai explorando um pouco da minha caminhada pro
 - **Laboratório**: sempre em obra. Lá eu mesmo estou trabalhando de martelo e furadeira, e desço para conversar quando alguém chega.
 - **Computadorzinho** na praça: deixe um ♥ ou reporte um bug.
 - **Hebe**, minha cachorra, correndo pela cidade (ela é assim mesmo na vida real).
-- **Natal**: de 1º de dezembro a 6 de janeiro a cidade amanhece com neve, pisca-pisca nos telhados, árvore na praça e eu de gorro na obra. Pra ver fora de época, abra com `?tema=natal`.
+- **Datas comemorativas**: a cidade se enfeita sozinha conforme o dia — Carnaval, Páscoa, festa junina, Halloween, meu aniversário (30/10), Natal e Réveillon. Pra ver um tema fora de época, abra com `?tema=natal` (ou `carnaval`, `pascoa`, `junina`, `halloween`, `aniversario`, `reveillon`).
 
 ![Trilha de experiência profissional](docs/exp.png)
 
@@ -74,7 +74,7 @@ js/mundo.js         mapa, cenário, colisão e caminhos
 js/i18n.js          textos da interface em português e inglês
 js/visitas.js       registro de visitas e curtidas ("amei")
 js/hebe.js          a cachorra Hebe
-js/tema.js          temas sazonais (Natal)
+js/tema.js          datas comemorativas
 js/jogo.js          laço principal, controles e interface
 js/config.js        endereço e chave pública do Supabase
 supabase/esquema.sql tabelas, regras de acesso e contadores
