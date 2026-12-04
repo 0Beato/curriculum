@@ -1,10 +1,6 @@
-## Whoami
-
 🔗 **[Visite a cidade](https://curriculum.beat0.workers.dev/)** · 🇺🇸 [English below](#english)
 
 ![A praça, o mural de visitas, e a Hebe](docs/praca.png)
-
-Você escolhe o idioma, se cria e sai explorando um pouco da minha caminhada profissional.
 
 ## O que tem na cidade
 
