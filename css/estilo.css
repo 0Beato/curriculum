@@ -266,7 +266,7 @@ h1, h2, h3, h4, h5, h6 { margin: 0; line-height: 1.15; }
   box-shadow: inset 0 0 0 2px var(--madeira-clara), 0 3px 0 rgba(0, 0, 0, 0.2);
   padding: 0.7rem 0.8rem;
 }
-.quadro h3, .quadro h4, .quadro h6 { font-size: 1.02rem; margin: 0 0 0.3rem; }
+.quadro h3, .quadro h4, .quadro h5, .quadro h6 { font-size: 1.02rem; margin: 0 0 0.3rem; }
 .quadro p { margin: 0; font-size: 0.92rem; line-height: 1.35; color: var(--tinta-suave); }
 
 .links { padding-left: 1.2rem; line-height: 1.8; font-size: 1.1rem; }
@@ -384,10 +384,10 @@ h1, h2, h3, h4, h5, h6 { margin: 0; line-height: 1.15; }
 .idioma:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
 
 /* ---------- matérias por categoria ---------- */
-.grupo-materias h3, .grupo-materias h5 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--tinta-suave); }
+.grupo-materias > h4, .grupo-materias > h6 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--tinta-suave); }
 .quadros.pequenos { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.6rem; }
 .quadros.pequenos .quadro { padding: 0.55rem 0.7rem; border-width: 5px; }
-.quadros.pequenos .quadro h4, .quadros.pequenos .quadro h6 { margin: 0; font-size: 0.95rem; }
+.quadros.pequenos .quadro h5, .quadros.pequenos .quadro h6 { margin: 0; font-size: 0.95rem; }
 
 /* ---------- conversa em balões ---------- */
 .conversa-texto { position: relative; cursor: pointer; }

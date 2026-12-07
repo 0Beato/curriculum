@@ -279,10 +279,11 @@
       h += `<h${H + 1}>${esc(tl('eventos'))}</h${H + 1}><ul class="topicos">${p.eventos.map(x => `<li>${ex(x)}</li>`).join('')}</ul>`;
     }
     if (p.materias && p.materias.length) {
-      h += '<div class="materias">';
+      const h2 = Math.min(H + 2, 6), h3 = Math.min(H + 3, 6);
+      h += `<h${H + 1}>${esc(tl('materias_destaque'))}</h${H + 1}><div class="materias">`;
       for (const g of p.materias) {
-        h += `<section class="grupo-materias"><h${H + 1}>${ex(g.grupo)}</h${H + 1}><div class="quadros pequenos">` +
-          g.itens.map(m => `<article class="quadro"><h${H + 2}>${ex(m)}</h${H + 2}></article>`).join('') +
+        h += `<section class="grupo-materias"><h${h2}>${ex(g.grupo)}</h${h2}><div class="quadros pequenos">` +
+          g.itens.map(m => `<article class="quadro"><h${h3}>${ex(m)}</h${h3}></article>`).join('') +
           '</div></section>';
       }
       h += '</div>';

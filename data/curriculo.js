@@ -66,10 +66,6 @@ window.CURRICULO = {
           estilo: { parede: '#eadcb8', telhado: '#b5483a', textura: 'reboco', bandeira: true },
           local: { pt: 'Centro Universitário UniSalesiano', en: 'UniSalesiano University Center' },
           periodo: { pt: '2023 – 2026', en: '2023 – 2026' },
-          descricao: {
-            pt: 'Graduação em Análise e Desenvolvimento de Sistemas, com conclusão prevista para dezembro de 2026. Estas são algumas das matérias em destaque que eu aprendi.',
-            en: 'Degree in Systems Analysis and Development, expected to be completed in December 2026. These are some of the standout courses I took.'
-          },
           materias: [
             {
               grupo: { pt: 'Qualidade', en: 'Quality' },
@@ -125,10 +121,6 @@ window.CURRICULO = {
           status: 'concluido',
           porte: 'sobrado',
           estilo: { parede: '#c9a27a', telhado: '#5b6b3a', textura: 'madeira', mural: true },
-          descricao: {
-            pt: 'Cursos, certificações e habilidades.',
-            en: 'Courses, certifications and skills.'
-          },
           habilidades: [
             {
               grupo: { pt: 'Automação', en: 'Automation' },
@@ -202,14 +194,12 @@ window.CURRICULO = {
         {
           id: 'pos',
           nome: { pt: 'Pós-graduação', en: 'Postgraduate' },
-          status: 'terreno',
-          descricao: { pt: 'Terreno reservado para uma futura pós-graduação.', en: 'Lot reserved for a future postgraduate degree.' }
+          status: 'terreno'
         },
         {
           id: 'especializacao',
           nome: { pt: 'Especialização', en: 'Specialization' },
-          status: 'terreno',
-          descricao: { pt: 'Terreno reservado para uma futura especialização.', en: 'Lot reserved for a future specialization.' }
+          status: 'terreno'
         }
       ]
     },
