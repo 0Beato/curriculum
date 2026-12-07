@@ -427,7 +427,14 @@ function desenharPredio(ctx, b, t, R, particulas, dono) {
 
   if (!pronto) desenharObra(ctx, b, t, R, particulas, dono, wh);
 
-  R.push({ x: b.topoRotulo[0], y: b.topoRotulo[1], texto: tx(b.dados.nome), sub: rotuloStatus(b), tipo: 'predio', predio: b });
+  if (pronto && cume && cume.Wp) {
+    // prédio pronto: o nome vai numa faixa presa na frente do telhado; a placa completa só aparece em destaque
+    const m = subir(lerpP(cume.Wp, cume.Sp, 0.5), Math.round(b.RH * 0.4));
+    R.push({ x: m[0], y: m[1], texto: tx(b.dados.nome), tipo: 'faixa', predio: b, cor: est.telhado, largura: cume.Sp[0] - cume.Wp[0] });
+    R.push({ x: b.topoRotulo[0], y: b.topoRotulo[1], texto: tx(b.dados.nome), sub: rotuloStatus(b), tipo: 'predio', predio: b, soDestaque: true });
+  } else {
+    R.push({ x: b.topoRotulo[0], y: b.topoRotulo[1], texto: tx(b.dados.nome), sub: rotuloStatus(b), tipo: 'predio', predio: b });
+  }
 }
 
 function rotuloStatus(b) {

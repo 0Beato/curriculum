@@ -67,8 +67,8 @@ window.CURRICULO = {
           local: { pt: 'Centro Universitário UniSalesiano', en: 'UniSalesiano University Center' },
           periodo: { pt: '2023 – 2026', en: '2023 – 2026' },
           descricao: {
-            pt: 'Graduação tecnológica em Análise e Desenvolvimento de Sistemas, com conclusão prevista para dezembro de 2026. Cada quadro na parede é uma matéria.',
-            en: 'Technology degree in Systems Analysis and Development, expected to be completed in December 2026. Each frame on the wall is a course.'
+            pt: 'Graduação em Análise e Desenvolvimento de Sistemas, com conclusão prevista para dezembro de 2026. Estas são algumas das matérias em destaque que eu aprendi.',
+            en: 'Degree in Systems Analysis and Development, expected to be completed in December 2026. These are some of the standout courses I took.'
           },
           materias: [
             {
@@ -126,8 +126,8 @@ window.CURRICULO = {
           porte: 'sobrado',
           estilo: { parede: '#c9a27a', telhado: '#5b6b3a', textura: 'madeira', mural: true },
           descricao: {
-            pt: 'O que eu sei fazer e o que comprova. Os certificados ficam no mural da fachada.',
-            en: 'What I can do, and the proof. Certificates hang on the board out front.'
+            pt: 'Cursos, certificações e habilidades.',
+            en: 'Courses, certifications and skills.'
           },
           habilidades: [
             {
@@ -227,8 +227,8 @@ window.CURRICULO = {
           estilo: { parede: '#e7c9a0', telhado: '#8a4b2a', textura: 'madeira' },
           periodo: '2022 – 2024',
           descricao: {
-            pt: 'Recepção e atendimento numa imobiliária, cuidando do contato com os clientes e da rotina administrativa.',
-            en: 'Reception and customer service at a real estate agency, handling client contact and administrative routines.'
+            pt: 'Recepção e atendimento numa imobiliária, cuidando do contato com os clientes e da rotina administrativa. Foi aqui que eu me encontrei com a programação: fiz o meu primeiro sistema, em VBA no Excel, para controlar os aluguéis.',
+            en: 'Reception and customer service at a real estate agency, handling client contact and administrative routines. This is where I found programming: I built my first system, in Excel VBA, to manage the rentals.'
           },
           listas: [
             {
@@ -236,7 +236,8 @@ window.CURRICULO = {
               itens: [
                 { pt: 'Atendimento ao cliente.', en: 'Customer service.' },
                 { pt: 'Organização de processos administrativos.', en: 'Organizing administrative processes.' },
-                { pt: 'Suporte à equipe interna.', en: 'Supporting the internal team.' }
+                { pt: 'Suporte à equipe interna.', en: 'Supporting the internal team.' },
+                { pt: 'Criação de um sistema em VBA (Excel) para controle de aluguéis.', en: 'Building an Excel VBA system to manage rentals.' }
               ]
             }
           ]
@@ -247,7 +248,7 @@ window.CURRICULO = {
           subtitulo: { pt: 'Suporte Técnico · N1 → N2', en: 'Technical Support · Tier 1 → Tier 2' },
           status: 'concluido',
           porte: 'sobrado',
-          estilo: { parede: '#9cc3d6', telhado: '#4e6a8a', textura: 'madeira' },
+          estilo: { parede: '#b9d98f', telhado: '#3f7a4a', textura: 'madeira' },
           periodo: '2024 – 2025',
           descricao: {
             pt: 'Suporte técnico a clientes de software. Comecei no N1 e fui promovido a N2, resolvendo chamados e levando os bugs encontrados para o time de desenvolvimento.',
@@ -270,7 +271,7 @@ window.CURRICULO = {
           subtitulo: { pt: 'Homologador Júnior', en: 'Junior Software Tester' },
           status: 'atual',
           porte: 'predio',
-          estilo: { parede: '#b9d98f', telhado: '#3f7a4a', textura: 'madeira', antena: true },
+          estilo: { parede: '#9cc3d6', telhado: '#4e6a8a', textura: 'madeira', antena: true },
           periodo: { pt: '2025 – atual', en: '2025 – present' },
           descricao: {
             pt: 'Qualidade de software em time ágil (Scrum), do critério de aceite à liberação da entrega.',
@@ -314,15 +315,16 @@ window.CURRICULO = {
           estilo: { parede: '#3d4451', telhado: '#22272e', textura: 'reboco', antena: true },
           link: 'https://github.com/0Beato',
           descricao: {
-            pt: 'Tudo o que eu já publiquei. Cada andar é um repositório: as janelas acendem na cor da linguagem principal dele.',
-            en: 'Everything I’ve published. Each floor is a repository, and its windows light up in the color of its main language.'
+            pt: 'Alguns dos meus projetos mais recentes. Os próximos também vão ganhar um andar aqui no prédio.',
+            en: 'Some of my most recent projects. The next ones will get a floor in this building too.'
           },
           // linguagens: bytes por linguagem, como a API do GitHub devolve (gh api repos/<dono>/<repo>/languages)
-          // A ordem é fixa: o primeiro da lista é o térreo, o último é o andar de cima.
+          // A ordem é fixa: o primeiro da lista é o térreo, o último é o andar de cima (o painel lista de cima para baixo).
           repositorios: [
             {
               nome: 'Keyra',
               url: 'https://github.com/0Beato/Keyra',
+              site: 'https://keyras.netlify.app/',
               descricao: {
                 pt: 'Gerenciador de senhas pessoal, feito para aprender criptografia e autenticação na prática.',
                 en: 'A personal password manager, built to learn cryptography and authentication hands-on.'
@@ -341,7 +343,6 @@ window.CURRICULO = {
             {
               nome: 'curriculum',
               url: 'https://github.com/0Beato/curriculum',
-              site: 'https://curriculum.beat0.workers.dev/',
               descricao: {
                 pt: 'Este currículo: uma cidadezinha isométrica em pixel art, feita do zero com JavaScript e canvas.',
                 en: 'This very résumé: a little isometric pixel-art town, built from scratch with JavaScript and canvas.'

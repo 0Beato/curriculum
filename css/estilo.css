@@ -7,6 +7,9 @@
   src: url('../fontes/pixelify-sans.woff2') format('woff2');
 }
 
+/* a Pixelify Sans tem ligaduras fi/fl que saem quebradas ("Oficina" vira "OAcina") */
+*, *::before, *::after { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0, "rlig" 0; }
+
 :root {
   --pergaminho: #f6e3b4;
   --pergaminho-claro: #fbefcf;

@@ -295,10 +295,11 @@
     return h;
   }
 
-  // Um cartão por repositório, com a barra de linguagens do jeito que o GitHub mostra
+  // Um cartão por repositório, com a barra de linguagens do jeito que o GitHub mostra.
+  // Lista como quem olha o prédio: do andar mais alto até o térreo.
   function htmlRepositorios(repos, H) {
     let h = `<h${H + 1}>${esc(tl('repositorios'))}</h${H + 1}><ul class="repos">`;
-    repos.forEach((r, i) => {
+    repos.map((r, i) => [r, i]).reverse().forEach(([r, i]) => {
       const ls = linguagensDe(r);
       const url = linkSeguro(r.url), site = linkSeguro(r.site);
       h += `<li class="repo"><div class="repo-cab"><h${H + 2}>${esc(r.nome)}</h${H + 2}><span class="andar">${esc(tl(i ? 'andar_n' : 'terreo', { n: i }))}</span></div>`;
@@ -837,7 +838,10 @@
     const fs = Math.max(15 * DPR, S * 5);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    for (const r of R) {
+    // o canvas não obedece ao CSS: um separador invisível depois do "f" impede a ligadura quebrada da fonte
+    const semLiga = t => typeof t === 'string' ? t.replace(/f(?=[filt])/g, 'f‌') : t;
+    for (const r0 of R) {
+      const r = Object.assign({}, r0, { texto: semLiga(r0.texto), sub: semLiga(r0.sub) });
       const x = Math.round((r.x - cam.x) * S), y = Math.round((r.y - cam.y) * S);
       if (x < -300 || x > cv.width + 300 || y < -80 || y > cv.height + 80) continue;
       if (S <= 1 && r.tipo !== 'predio' && r.tipo !== 'balao') continue;
@@ -858,12 +862,63 @@
         ctx.strokeText(r.texto, x, y);
         ctx.fillStyle = r.tipo === 'dono' ? '#ffe36b' : r.tipo === 'pet' ? '#ffd6e4' : '#ffffff';
         ctx.fillText(r.texto, x, y);
+      } else if (r.tipo === 'faixa') {
+        faixa(x, y, r.texto, fs, r.cor, r.predio === sobre || r.predio === perto, r.largura * S);
       } else {
         const alvo = r.predio || r.objeto;
         const destaque = alvo && (alvo === sobre || alvo === perto);
+        if (r.soDestaque && !destaque) continue;
         placa(x, y, r.texto, S <= 1 ? '' : r.sub, fs * (r.tipo === 'objeto' ? 0.85 : 1), destaque);
       }
     }
+  }
+
+  // Faixa de pano na frente do telhado, inclinada como a fachada (a fachada desce meio pixel a cada pixel andado)
+  // Faixa de pano na frente do telhado, inclinada como a fachada (a fachada desce meio pixel a cada pixel andado).
+  // Nome comprido quebra em duas linhas para não passar muito da largura do prédio.
+  function faixa(x, y, texto, fs, cor, destaque, maxW) {
+    fs *= 0.9;
+    ctx.font = fonte(fs);
+    const pad = fs * 0.6;
+    let linhas = [texto];
+    if (ctx.measureText(texto).width + pad * 2 > maxW && texto.includes(' ')) {
+      const ps = texto.split(' ');
+      let melhor = null;
+      for (let i = 1; i < ps.length; i++) {
+        const l = [ps.slice(0, i).join(' '), ps.slice(i).join(' ')];
+        const larg = Math.max(...l.map(t => ctx.measureText(t).width));
+        if (!melhor || larg < melhor.larg) melhor = { l, larg };
+      }
+      linhas = melhor.l;
+    }
+    const tw = Math.max(...linhas.map(t => ctx.measureText(t).width));
+    const esc = Math.max(0.75, Math.min(1, (maxW - pad * 2) / tw));
+    fs *= esc;
+    ctx.font = fonte(fs);
+    const w = Math.round(tw * esc + pad * 2), lh = fs * 1.05, h = Math.round(fs * 0.4 + lh * linhas.length);
+    const b = Math.max(2, Math.round(S * 0.6)), corte = Math.round(Math.min(h, fs * 1.35) * 0.35);
+    ctx.save();
+    ctx.setTransform(1, 0.5, 0, 1, x, y);
+    const x0 = -w / 2, x1 = w / 2, y0 = -h / 2, y1 = h / 2;
+    const pano = (d, cor) => {
+      ctx.fillStyle = cor;
+      ctx.beginPath();
+      ctx.moveTo(x0 - corte + d, y0 + d); ctx.lineTo(x1 + corte - d, y0 + d);
+      ctx.lineTo(x1 + d * 0.5, 0); ctx.lineTo(x1 + corte - d, y1 - d);
+      ctx.lineTo(x0 - corte + d, y1 - d); ctx.lineTo(x0 - d * 0.5, 0);
+      ctx.closePath(); ctx.fill();
+    };
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillRect(x0 + b, y0 + b, w, h);
+    pano(0, destaque ? '#f2c230' : tom(cor, -0.35));
+    pano(b, destaque ? '#fff4cf' : '#f6e3b4');
+    ctx.fillStyle = tom(cor, -0.1);
+    ctx.fillRect(x0, y1 - b * 2, w, b);
+    ctx.fillStyle = '#3b2414';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    linhas.forEach((t, i) => ctx.fillText(t, 0, (i - (linhas.length - 1) / 2) * lh - b * 0.5));
+    ctx.restore();
   }
 
   function placa(x, y, texto, sub, fs, destaque) {
