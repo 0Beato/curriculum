@@ -27,6 +27,7 @@ Todo o conteúdo fica em `data/curriculo.js`. O site é bilíngue: qualquer text
 - `listas`: blocos de tópicos (`titulo`, `itens`) mostrados no painel
 - `habilidades` / `certificados` / `eventos`: conteúdo da oficina; `provas` liga uma habilidade aos certificados
 - `continuo` / `explorando`: obra que nunca termina e a lista do que estou estudando
+- `repositorios`: um andar por repositório (`nome`, `url`, `site`, `descricao`, `linguagens`), com as janelas na cor da linguagem principal; `linguagens` são os bytes por linguagem que `gh api repos/<dono>/<repo>/languages` devolve
 - `fala` / `falaRetorno`: o que o personagem diz nas obras, um balão por item
 - `porte`: tamanho do prédio (`casinha`, `casa`, `sobrado`, `predio`, `campus`); a posição é calculada pela ordem na trilha
 

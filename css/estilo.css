@@ -466,3 +466,32 @@ h1, h2, h3, h4, h5, h6 { margin: 0; line-height: 1.15; }
 .acao.codigo { border-color: #6f7f8f; }
 .nova-funcao { border-left: 4px solid #ffd23f; background: rgba(255, 210, 63, 0.12); padding: 0.4rem 0.8rem 0.1rem; margin: 0 0 0.8rem; }
 .nova-funcao .meta { margin-top: 0; }
+
+/* prédio do GitHub: um cartão por repositório, com a barra de linguagens */
+.repos { list-style: none; padding: 0; margin: 0 0 0.8rem; display: grid; gap: 0.6rem; }
+.repo {
+  background: var(--pergaminho-claro);
+  border: 3px solid var(--madeira-clara);
+  border-left: 8px solid #3d4451;
+  border-radius: 3px;
+  padding: 0.55rem 0.75rem;
+}
+.repo-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.repo-cab h3, .repo-cab h4, .repo-cab h5, .repo-cab h6 { margin: 0; font-size: 1.05rem; }
+.repo .andar { font-size: 0.8rem; color: var(--tinta-suave); }
+.repo .desc { margin: 0.3rem 0 0.5rem; }
+.linguagens {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #d8cfb8;
+  gap: 1px;
+  margin-bottom: 0.4rem;
+}
+.linguagens span { display: block; height: 100%; min-width: 2px; }
+.legenda { list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.85rem; color: var(--tinta-suave); }
+.legenda b { color: var(--tinta); font-weight: 600; }
+.bolinha { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.3rem; vertical-align: baseline; }
+.sem-linguagem { font-style: italic; }
+.repo .links-linha { margin: 0; }

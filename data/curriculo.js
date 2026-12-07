@@ -13,6 +13,7 @@
 //
 // porte (tamanho do prédio): "casinha" | "casa" | "sobrado" | "predio" | "campus"
 // novaFuncao: função nova no mesmo emprego ({ nome, detalhe, desde, itens }); ganha placa em seta na fachada
+// repositorios: um andar por repositório ({ nome, url, site, descricao, linguagens }); ver o prédio do GitHub
 // listas: blocos de tópicos ({ titulo, itens }) mostrados no painel do prédio
 // fala / falaRetorno: o que o dono diz nas obras, um balão por item.
 //   Use {nome} para o nome do visitante, {obra} para o nome do prédio.
@@ -302,8 +303,62 @@ window.CURRICULO = {
 
     {
       id: 'estudos',
-      nome: { pt: 'Laboratório', en: 'Lab' },
+      nome: { pt: 'Projetos e laboratório', en: 'Projects and lab' },
       itens: [
+        {
+          id: 'github',
+          nome: 'GitHub',
+          subtitulo: { pt: 'Projetos publicados', en: 'Published projects' },
+          status: 'concluido',
+          porte: 'predio',
+          estilo: { parede: '#3d4451', telhado: '#22272e', textura: 'reboco', antena: true },
+          link: 'https://github.com/0Beato',
+          descricao: {
+            pt: 'Tudo o que eu já publiquei. Cada andar é um repositório: as janelas acendem na cor da linguagem principal dele.',
+            en: 'Everything I’ve published. Each floor is a repository, and its windows light up in the color of its main language.'
+          },
+          // linguagens: bytes por linguagem, como a API do GitHub devolve (gh api repos/<dono>/<repo>/languages)
+          // A ordem é fixa: o primeiro da lista é o térreo, o último é o andar de cima.
+          repositorios: [
+            {
+              nome: 'Keyra',
+              url: 'https://github.com/0Beato/Keyra',
+              descricao: {
+                pt: 'Gerenciador de senhas pessoal, feito para aprender criptografia e autenticação na prática.',
+                en: 'A personal password manager, built to learn cryptography and authentication hands-on.'
+              },
+              linguagens: {}
+            },
+            {
+              nome: 'agenda',
+              url: 'https://github.com/0Beato/agenda',
+              descricao: {
+                pt: 'Calendário com lembretes para o Omarchy.',
+                en: 'A calendar with reminders for Omarchy.'
+              },
+              linguagens: { 'C++': 77655, QML: 35244, Shell: 1709, C: 1577, QMake: 956 }
+            },
+            {
+              nome: 'curriculum',
+              url: 'https://github.com/0Beato/curriculum',
+              site: 'https://curriculum.beat0.workers.dev/',
+              descricao: {
+                pt: 'Este currículo: uma cidadezinha isométrica em pixel art, feita do zero com JavaScript e canvas.',
+                en: 'This very résumé: a little isometric pixel-art town, built from scratch with JavaScript and canvas.'
+              },
+              linguagens: { JavaScript: 167356, CSS: 15751, HTML: 6708, PLpgSQL: 3987 }
+            },
+            {
+              nome: 'flowpad',
+              url: 'https://github.com/0Beato/flowpad',
+              descricao: {
+                pt: 'Plugin para o LearnHarness: quadro infinito com cartões e setas para organizar o raciocínio enquanto estuda.',
+                en: 'A LearnHarness plugin: an infinite board with cards and arrows to organize your thinking while you study.'
+              },
+              linguagens: { TypeScript: 39081, CSS: 8463, JavaScript: 1676 }
+            }
+          ]
+        },
         {
           id: 'laboratorio',
           nome: { pt: 'Laboratório', en: 'The Lab' },

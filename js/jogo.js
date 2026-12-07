@@ -179,6 +179,7 @@
   // a largura das barras de progresso vem por atributo, já que a política de segurança bloqueia estilo embutido
   function ajustarBarras() {
     conteudo.querySelectorAll('[data-largura]').forEach(el => { el.style.width = Number(el.dataset.largura) + '%'; });
+    conteudo.querySelectorAll('[data-cor]').forEach(el => { if (/^#[0-9a-f]{3,8}$/i.test(el.dataset.cor)) el.style.backgroundColor = el.dataset.cor; });
   }
 
   // ---------- painéis ----------
@@ -235,7 +236,8 @@
         `<ul class="topicos">${(f.itens || []).map(x => `<li>${ex(x)}</li>`).join('')}</ul></section>`;
     }
     const link = linkSeguro(p.link);
-    if (link) h += `<p><a class="botao pequeno link-cert" href="${esc(link)}" target="_blank" rel="noopener">${esc(tl('ver_certificado'))}</a></p>`;
+    if (link) h += `<p><a class="botao pequeno link-cert" href="${esc(link)}" target="_blank" rel="noopener">${esc(tl(p.repositorios ? 'ver_perfil_github' : 'ver_certificado'))}</a></p>`;
+    if (p.repositorios && p.repositorios.length) h += htmlRepositorios(p.repositorios, H);
     if (p.status === 'em_obra' && !p.continuo) {
       h += `<div class="barra" role="progressbar" aria-valuenow="${b.prog}" aria-valuemin="0" aria-valuemax="100"><div data-largura="${b.prog}"></div><span>${b.prog}%</span></div>`;
     }
@@ -291,6 +293,30 @@
         '</div>';
     }
     return h;
+  }
+
+  // Um cartão por repositório, com a barra de linguagens do jeito que o GitHub mostra
+  function htmlRepositorios(repos, H) {
+    let h = `<h${H + 1}>${esc(tl('repositorios'))}</h${H + 1}><ul class="repos">`;
+    repos.forEach((r, i) => {
+      const ls = linguagensDe(r);
+      const url = linkSeguro(r.url), site = linkSeguro(r.site);
+      h += `<li class="repo"><div class="repo-cab"><h${H + 2}>${esc(r.nome)}</h${H + 2}><span class="andar">${esc(tl(i ? 'andar_n' : 'terreo', { n: i }))}</span></div>`;
+      if (r.descricao) h += `<p class="desc">${ex(r.descricao)}</p>`;
+      if (ls.length) {
+        h += `<div class="linguagens" role="img" aria-label="${esc(ls.map(l => `${l.nome} ${l.pct.toFixed(1)}%`).join(', '))}">` +
+          ls.map(l => `<span data-largura="${l.pct.toFixed(2)}" data-cor="${l.cor}"></span>`).join('') + '</div>' +
+          `<ul class="legenda" aria-hidden="true">${ls.map(l => `<li><span class="bolinha" data-cor="${l.cor}"></span><b>${esc(l.nome)}</b> ${l.pct.toFixed(1)}%</li>`).join('')}</ul>`;
+      } else {
+        h += `<p class="meta sem-linguagem">${esc(tl('sem_linguagem'))}</p>`;
+      }
+      const botoes = [];
+      if (url) botoes.push(`<a class="botao pequeno" href="${esc(url)}" target="_blank" rel="noopener">${esc(tl('ver_no_github'))}</a>`);
+      if (site) botoes.push(`<a class="botao pequeno" href="${esc(site)}" target="_blank" rel="noopener">${esc(tl('ver_site'))}</a>`);
+      if (botoes.length) h += `<p class="links-linha">${botoes.join(' ')}</p>`;
+      h += '</li>';
+    });
+    return h + '</ul>';
   }
 
   function htmlContato() {

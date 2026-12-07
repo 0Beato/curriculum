@@ -28,7 +28,28 @@ const PORTES = {
   campus: [6, 5, 46]
 };
 
+// Cores das linguagens, as mesmas que o GitHub usa (github-linguist)
+const CORES_LINGUAGEM = {
+  JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572a5', HTML: '#e34c26', CSS: '#663399',
+  'C++': '#f34b7d', C: '#555555', 'C#': '#178600', Java: '#b07219', Go: '#00add8', Rust: '#dea584',
+  Shell: '#89e051', PowerShell: '#012456', QML: '#44a51c', QMake: '#9d9d9d', PLpgSQL: '#336790',
+  SQL: '#e38c00', Lua: '#000080', Kotlin: '#a97bff', Dart: '#00b4ab', Vue: '#41b883', Svelte: '#ff3e00',
+  Dockerfile: '#384d54', Makefile: '#427819', CMake: '#da3428', Markdown: '#083fa1', 'Jupyter Notebook': '#da5b0b'
+};
+const COR_SEM_LINGUAGEM = '#8b949e';
+const corLinguagem = n => CORES_LINGUAGEM[n] || '#c0c0c0';
+
+// [{ nome, pct, cor }] em ordem decrescente, a partir dos bytes por linguagem
+function linguagensDe(repo) {
+  const ls = Object.entries(repo.linguagens || {}).filter(([, v]) => v > 0);
+  const total = ls.reduce((a, [, v]) => a + v, 0);
+  return ls.sort((a, b) => b[1] - a[1]).map(([nome, v]) => ({ nome, pct: v / total * 100, cor: corLinguagem(nome) }));
+}
+
+const ALTURA_ANDAR_REPO = 16;
+
 function porteDe(p) {
+  if (p.repositorios) return [5, 4, Math.max(42, p.repositorios.length * ALTURA_ANDAR_REPO)];
   if (p.status === 'terreno') return p.tamanho ? [p.tamanho[0], p.tamanho[1], 0] : [4, 3, 0];
   if (p.porte && PORTES[p.porte]) return PORTES[p.porte];
   if (typeof p.horas === 'number') {
@@ -230,7 +251,7 @@ function telhado(ctx, b, z, cor, modo) {
   return { R1, R2, Wp, Sp, Ep };
 }
 
-function desenharJanela(ctx, a, b, t, comp, z0, z1, wh, estado, acesa, comFloreira) {
+function desenharJanela(ctx, a, b, t, comp, z0, z1, wh, estado, acesa, comFloreira, vidro) {
   const dt = 4 / comp, dtm = 5 / comp;
   const topo = Math.min(z1, wh);
   if (topo <= z0) return;
@@ -239,10 +260,10 @@ function desenharJanela(ctx, a, b, t, comp, z0, z1, wh, estado, acesa, comFlorei
     return;
   }
   faceQuad(ctx, a, b, t - dtm, t + dtm, z0 - 1, z1 + 1, '#f4ead2');
-  faceQuad(ctx, a, b, t - dt, t + dt, z0, z1, acesa ? '#ffe39a' : '#7fc4de');
+  faceQuad(ctx, a, b, t - dt, t + dt, z0, z1, vidro || (acesa ? '#ffe39a' : '#7fc4de'));
   faceVertical(ctx, a, b, t, z0, z1, '#f4ead2');
   faceLinha(ctx, a, b, t - dt, t + dt, (z0 + z1) / 2, '#f4ead2');
-  faceVertical(ctx, a, b, t - dt + 1 / comp, z1 - 3, z1 - 1, acesa ? '#fff6cf' : '#d4f0fa');
+  faceVertical(ctx, a, b, t - dt + 1 / comp, z1 - 3, z1 - 1, vidro ? tom(vidro, 0.45) : acesa ? '#fff6cf' : '#d4f0fa');
   if (comFloreira) {
     faceQuad(ctx, a, b, t - dtm, t + dtm, z0 - 3, z0 - 1, '#8a5a2b');
     const p = lerpP(a, b, t);
@@ -264,7 +285,8 @@ function desenharPredio(ctx, b, t, R, particulas, dono) {
   const textura = pintado ? est.textura : 'tijolo';
   const temTelhado = pronto || p >= 78;
   const z0 = LAJE, z1 = LAJE + wh;
-  const andares = H >= 40 ? 2 : 1;
+  const repos = b.dados.repositorios;
+  const andares = repos ? repos.length : H >= 40 ? 2 : 1;
   const altAndar = H / andares;
 
   // sombra no chão
@@ -311,9 +333,9 @@ function desenharPredio(ctx, b, t, R, particulas, dono) {
       ret(ctx, W[0], W[1] - z1, 1, wh, quina);
       ret(ctx, S[0], S[1] - z1, 1, wh, tom(parede, 0.3));
       ret(ctx, E[0] - 1, E[1] - z1, 1, wh, quina);
-      if (andares > 1) {
-        faceQuad(ctx, W, S, 0, 1, z0 + altAndar - 1, z0 + altAndar + 1, tom(parede, -0.15));
-        faceQuad(ctx, S, E, 0, 1, z0 + altAndar - 1, z0 + altAndar + 1, tom(parede, -0.3));
+      for (let f = 1; f < andares; f++) {
+        faceQuad(ctx, W, S, 0, 1, z0 + f * altAndar - 1, z0 + f * altAndar + 1, tom(parede, -0.15));
+        faceQuad(ctx, S, E, 0, 1, z0 + f * altAndar - 1, z0 + f * altAndar + 1, tom(parede, -0.3));
       }
     }
     if (!temTelhado) {
@@ -326,14 +348,17 @@ function desenharPredio(ctx, b, t, R, particulas, dono) {
     const acesa = b.dados.status === 'atual';
     const portaI = Math.floor(w / 2);
     for (let f = 0; f < andares; f++) {
+      // no prédio do GitHub, cada andar acende na cor da linguagem principal do seu repositório
+      const lingua = repos ? linguagensDe(repos[f])[0] : null;
+      const vidro = repos ? (lingua ? lingua.cor : COR_SEM_LINGUAGEM) : null;
       const jz0 = z0 + f * altAndar + Math.round(altAndar * 0.35), jz1 = jz0 + 9;
       for (let i = 0; i < w; i++) {
         if (f === 0 && i === portaI) continue;
         if (f === 0 && est.mural && pronto && i < portaI) continue;
-        desenharJanela(ctx, W, S, (i + 0.5) / w, compF, jz0, jz1, z1, estado, acesa, pintado && f === 0);
+        desenharJanela(ctx, W, S, (i + 0.5) / w, compF, jz0, jz1, z1, estado, acesa, pintado && f === 0 && !repos, vidro);
       }
       for (let j = 0; j < d; j++) {
-        desenharJanela(ctx, S, E, (j + 0.5) / d, compD, jz0, jz1, z1, estado, acesa, false);
+        desenharJanela(ctx, S, E, (j + 0.5) / d, compD, jz0, jz1, z1, estado, acesa, false, vidro);
       }
     }
     const tp = (portaI + 0.5) / w, dp = 5 / compF;
@@ -345,7 +370,7 @@ function desenharPredio(ctx, b, t, R, particulas, dono) {
         faceVertical(ctx, W, S, tp, z0, z0 + 15, '#55311a');
         const m = lerpP(W, S, tp + dp * 0.6);
         ret(ctx, m[0], m[1] - z0 - 8, 1, 1, '#f2c230');
-        if (pronto && H >= 28) {
+        if (pronto && H >= 28 && !repos) {
           faceQuad(ctx, W, S, tp - 8 / compF, tp + 8 / compF, z0 + 19, z0 + 25, '#8a5a2b');
           faceQuad(ctx, W, S, tp - 7 / compF, tp + 7 / compF, z0 + 20, z0 + 24, '#c79a5b');
           faceLinha(ctx, W, S, tp - 5 / compF, tp + 4 / compF, z0 + 22, '#6b3f22');
@@ -409,6 +434,7 @@ function rotuloStatus(b) {
   const p = b.dados;
   if (p.status === 'em_obra') return p.continuo ? tl('rot_lab') : tl('rot_obra', { p: b.prog });
   if (p.status === 'terreno') return tl('rot_terreno');
+  if (p.repositorios) return tl('rot_repos', { n: p.repositorios.length });
   if (p.emissor) return (p.subtitulo ? tx(p.subtitulo) + ' · ' : '') + p.emissor;
   const per = tx(p.periodo);
   if (per && !/editar|\(edit\)/i.test(per)) return per;
